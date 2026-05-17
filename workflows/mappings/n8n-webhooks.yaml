@@ -1,0 +1,14 @@
+# Correspondance workflows internes ↔ webhooks n8n
+
+mappings:
+  multi-agent-pipeline:
+    n8n_workflow_name: "AgentsIA - Multi Agent"
+    webhook_path: /webhook/agents/multi-agent
+    method: POST
+    auth: header
+    header_name: X-N8N-Webhook-Secret
+
+  agent-notification:
+    n8n_workflow_name: "AgentsIA - Notify"
+    webhook_path: /webhook/agents/notify
+    method: POST

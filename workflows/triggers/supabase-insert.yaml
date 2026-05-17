@@ -1,0 +1,12 @@
+id: on-conversation-created
+name: Nouvelle conversation Supabase
+version: "1.0"
+
+trigger:
+  type: supabase_realtime
+  table: conversations
+  event: INSERT
+
+action:
+  workflow: multi-agent-pipeline
+  condition: "record.payload.auto_process == true"

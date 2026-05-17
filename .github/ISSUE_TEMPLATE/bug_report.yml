@@ -1,0 +1,47 @@
+name: Bug Report
+description: Signaler un bug
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Que s'est-il passé ?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Étapes de reproduction
+      placeholder: |
+        1. Démarrer le backend
+        2. ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Composant
+      options:
+        - Backend
+        - Frontend
+        - Supabase
+        - n8n
+        - Agents / Prompts
+        - Autre
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      placeholder: "main @ abc1234"
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Coller les logs pertinents

@@ -1,0 +1,30 @@
+id: multi-agent-pipeline
+name: Pipeline multi-agents
+version: "1.0"
+description: Recherche puis synthèse via orchestration séquentielle
+
+trigger:
+  type: api
+  endpoint: /api/v1/workflows/multi-agent-pipeline
+
+steps:
+  - id: research
+    agent: researcher
+    input:
+      message: "{{ input.message }}"
+    on_error: abort
+
+  - id: synthesize
+    agent: assistant
+    input:
+      message: |
+        Synthétise les résultats suivants pour l'utilisateur :
+        {{ steps.research.output }}
+    depends_on: [research]
+
+output:
+  field: steps.synthesize.output
+
+n8n:
+  webhook_path: /webhook/agents/multi-agent
+  enabled: false

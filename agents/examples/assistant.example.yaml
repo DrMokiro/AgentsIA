@@ -1,0 +1,5 @@
+agent_id: assistant
+message: "Explique-moi l'architecture de ce projet en 3 points."
+session_id: null
+context: {}
+stream: false

@@ -1,0 +1,31 @@
+# Registre central des agents — source de vérité pour le runtime backend
+version: "1.0"
+
+agents:
+  - id: assistant
+    name: Assistant général
+    description: Agent polyvalent pour questions et tâches courantes
+    prompt: prompts/system/assistant.md
+    model: ${DEFAULT_LLM_MODEL}
+    tools: []
+    enabled: true
+
+  - id: researcher
+    name: Chercheur
+    description: Agent orienté recherche et synthèse documentaire
+    prompt: prompts/system/researcher.md
+    model: ${DEFAULT_LLM_MODEL}
+    tools:
+      - web_search
+      - document_reader
+    enabled: true
+
+  - id: orchestrator
+    name: Orchestrateur
+    description: Coordonne plusieurs agents et workflows n8n
+    prompt: prompts/system/orchestrator.md
+    model: ${DEFAULT_LLM_MODEL}
+    tools:
+      - trigger_workflow
+    workflow: workflows/definitions/multi-agent-pipeline.yaml
+    enabled: false

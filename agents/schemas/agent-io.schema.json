@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentRequest",
+  "type": "object",
+  "required": ["agent_id", "message"],
+  "properties": {
+    "agent_id": { "type": "string" },
+    "message": { "type": "string" },
+    "session_id": { "type": "string", "format": "uuid" },
+    "context": { "type": "object", "additionalProperties": true },
+    "stream": { "type": "boolean", "default": false }
+  }
+}

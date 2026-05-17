@@ -1,0 +1,31 @@
+name: Feature Request
+description: Proposer une fonctionnalité
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problème à résoudre
+      description: Quel besoin cette fonctionnalité adresse-t-elle ?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solution proposée
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: areas
+    attributes:
+      label: Zones impactées
+      options:
+        - label: agents/
+        - label: prompts/
+        - label: workflows/
+        - label: backend/
+        - label: frontend/
+        - label: supabase/
+        - label: n8n/
